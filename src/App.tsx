@@ -17,7 +17,6 @@ import {
   ArrowLeft,
   Camera,
   Video,
-  Palette,
   Search
 } from "lucide-react";
 import React, { useState, useEffect } from "react";
@@ -69,9 +68,9 @@ const SERVICES = [
     color: "bg-zinc-200 text-white",
   },
   {
-    title: "Brand & Creative",
-    description: "Visual identity, packaging design, and creative direction that makes your brand impossible to ignore.",
-    icon: Palette,
+    title: "SEO & Analytics",
+    description: "Get found, get tracked, get results. Technical SEO and analytics setup so you know exactly what's working.",
+    icon: Search,
     color: "bg-zinc-200 text-white",
   },
 ];
@@ -278,7 +277,7 @@ function HomeView({ navigate }: { navigate: (p: Page) => void }) {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="max-w-2xl mx-auto text-lg md:text-xl text-white/60 mb-14 font-medium"
             >
-              Barker Digital is a full-service digital marketing powerhouse. We combine high-end design with growth strategies to scale your brand.
+              Barker Digital is a full-service digital marketing agency. Affordable, high-end design paired with growth strategies built to scale your brand.
             </motion.p>
 
             <motion.div 
@@ -332,7 +331,6 @@ function ServicesView() {
       title: "Website Remake & Full Build",
       description: "We craft high-performance, conversion-optimized websites that don't just look good—they sell.",
       icon: Globe,
-      price: "From £500",
       bullets: ["Mobile and Desktop based design", "CTA-led booking flow", "Testimonials & social proof", "Email sign-up integration"]
     },
     {
@@ -360,12 +358,6 @@ function ServicesView() {
       bullets: ["Product & lifestyle photography", "Promo & social video content", "Ground and aerial footage", "Post-production & editing"]
     },
     {
-      title: "Brand & Creative",
-      description: "Visual identity, packaging design, and creative direction that makes your brand impossible to ignore.",
-      icon: Palette,
-      bullets: ["Logo & visual identity", "Packaging & print design", "Brand guidelines & tone of voice", "Creative direction & consulting"]
-    },
-    {
       title: "SEO & Analytics",
       description: "Get found, get tracked, get results. Technical SEO, search strategy, and analytics setup so you know exactly what's working.",
       icon: Search,
@@ -382,7 +374,7 @@ function ServicesView() {
     >
       <div className="mb-20">
         <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight mb-6">Services</h1>
-        <p className="text-xl text-white/60 max-w-2xl">Tailored solutions for modern brands looking to dominate the digital landscape.</p>
+        <p className="text-xl text-white/60 max-w-2xl">Affordable, tailored solutions for modern brands looking to dominate the digital landscape.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-12">
@@ -393,9 +385,6 @@ function ServicesView() {
                 <service.icon className="w-10 h-10" style={{ color: idx % 2 === 0 ? '#C41E3A' : 'white' }} />
               </div>
               <h2 className="text-3xl font-bold mb-4">{service.title}</h2>
-              {'price' in service && service.price && (
-                <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wide" style={{ background: 'rgba(196, 30, 58, 0.15)', color: '#C41E3A' }}>{service.price}</span>
-              )}
             </div>
             <div className="md:w-2/3 flex flex-col justify-center">
               <p className="text-xl text-white/60 leading-relaxed mb-8">{service.description}</p>
@@ -761,7 +750,7 @@ function OnboardingView({ navigate }: { navigate: (p: Page) => void }) {
             <div className="space-y-4">
               <label className="text-xs font-bold uppercase tracking-widest text-white/50">What are your main goals?</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {["Website Remake", "Paid Ads", "Email Marketing", "Social Media Creation", "Photography & Video", "Brand & Creative", "SEO & Analytics", "Full Scale Growth"].map(goal => (
+                {["Website Remake", "Paid Ads", "Email Marketing", "Social Media Creation", "Photography & Video", "SEO & Analytics", "Full Scale Growth"].map(goal => (
                   <button
                     key={goal}
                     type="button"
